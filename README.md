@@ -1,87 +1,100 @@
-# ⚡ Serverless Data Quality Monitoring on AWS
+# Serverless Data Quality Monitoring on AWS
 
-\<p align="center">
-&#x20; \<strong>Automated Data Quality Validation | Incremental Processing | Serverless AWS Architecture\</strong>
-\</p>
+### Automated Data Quality Validation · Incremental Processing · Event-Driven Pipeline · AWS Serverless Architecture
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.13-blue?logo=python](https://img.shields.io/badge/Python-3.13-blue?logo=python)" />
-&#x20; \<img src="[https://img.shields.io/badge/AWS-Architecture-orange?logo=amazonaws](https://img.shields.io/badge/AWS-Architecture-orange?logo=amazonaws)" />
-&#x20; \<img src="[https://img.shields.io/badge/Tests-162%20Passed-brightgreen?logo=pytest](https://img.shields.io/badge/Tests-162%20Passed-brightgreen?logo=pytest)" />
-&#x20; \<img src="[https://img.shields.io/badge/Code%20Quality-Ruff-purple](https://img.shields.io/badge/Code%20Quality-Ruff-purple)" />
-&#x20; \<img src="[https://img.shields.io/badge/Deployment-Local%20Simulation-lightgrey](https://img.shields.io/badge/Deployment-Local%20Simulation-lightgrey)" />
-\</p>
-
----
-
-## 🎯 Project Overview
-
-An automated data quality monitoring platform designed to identify, validate, track and isolate data quality issues in financial transaction datasets.
-
-The project implements a modular Python data pipeline with configurable validation rules, incremental batch processing, duplicate detection, transaction-level auditing, rejection handling, monitoring and quality reporting.
-
-The solution is designed around a serverless AWS architecture using Amazon S3, AWS Lambda, AWS Glue Data Catalog, Amazon Athena, Amazon CloudWatch and AWS IAM.
-
-**Implementation approach:** The core data engineering pipeline is implemented and tested locally. AWS service configurations, architecture designs and Lambda handler code are included as part of the proposed cloud deployment design. Live AWS infrastructure has not been deployed or verified.
+[![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Data%20Processing-Pandas-150458?logo=pandas)](https://pandas.pydata.org/)
+[![DuckDB](https://img.shields.io/badge/Analytics-DuckDB-yellow?logo=duckdb)](https://duckdb.org/)
+[![AWS](https://img.shields.io/badge/AWS-Target%20Architecture-orange?logo=amazonaws)](https://aws.amazon.com/)
+[![Tests](https://img.shields.io/badge/Tests-162%20Passed-brightgreen?logo=pytest)](https://pytest.org/)
+[![Ruff](https://img.shields.io/badge/Code%20Quality-Ruff-purple)](https://docs.astral.sh/ruff/)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions)](https://github.com/features/actions)
+[![Deployment](https://img.shields.io/badge/Execution-Local%20Implementation-lightgrey)](https://github.com/sejal-gohil09/Serverless-Data-Quality-Monitoring-AWS)
 
 ---
 
-## 🔍 Project at a Glance
+## Project Overview
 
-\<table>
-&#x20; \<tr>
-&#x20;   \<td width="50%" valign="top">
-&#x20;     \<h3>01 · Business Problem\</h3>
-&#x20;     Financial transaction datasets often contain missing values, inconsistent formats, invalid business values and duplicate records. These issues can compromise downstream reporting and analytics.
+This project demonstrates an automated data quality monitoring platform designed to identify, validate, track and isolate data quality issues in financial transaction datasets.
 
-```
-  <strong>Solution:</strong> Automated validation, controlled record quarantine and data quality monitoring.
-</td>
-<td width="50%" valign="top">
-  <h3>02 · Engineering Depth</h3>
-  Goes beyond basic CSV validation through configurable quality rules, schema enforcement, data normalisation, duplicate management, incremental auditing and automated testing.
+The solution implements a modular Python data engineering pipeline with configurable validation rules, incremental batch processing, duplicate detection, transaction-level auditing, rejection handling, monitoring and quality reporting.
 
-  <strong>Focus:</strong> An end-to-end data engineering workflow.
-</td>
-```
+The local implementation processes **1 million financial transaction records** across an initial dataset and six incremental batches. It separates valid and rejected records, tracks previously processed files and identifies duplicate transactions across batches.
 
-&#x20; \</tr>
-&#x20; \<tr>
-&#x20;   \<td width="50%" valign="top">
-&#x20;     \<h3>03 · Automated Processing\</h3>
-&#x20;     A local file watcher monitors the incremental data directory and triggers processing when new files arrive. The pipeline validates records, separates accepted and rejected data, and generates quality reports.
+The project also includes a proposed serverless AWS architecture using Amazon S3, AWS Lambda, AWS Glue Data Catalog, Amazon Athena, Amazon CloudWatch and AWS IAM.
 
-```
-  <strong>Approach:</strong> Event-driven local orchestration.
-</td>
-<td width="50%" valign="top">
-  <h3>04 · Incremental Scale</h3>
-  Processes 1 million financial transaction records across an initial dataset and six incremental batches. Transaction-level auditing identifies previously accepted records and detects cross-batch duplicates.
+> **Implementation note:** The Python pipeline is implemented and tested locally. AWS architecture and service designs are documented, but live AWS infrastructure has not been deployed or verified.
 
-  <strong>Approach:</strong> Batch-aware incremental processing.
-</td>
-```
+## Executive Summary
 
-&#x20; \</tr>
-\</table>
+| Area | Implementation |
+|---|---|
+| Business domain | Financial transaction data quality |
+| Processing approach | Initial and incremental batch processing |
+| Data validation | Configurable multi-layer quality framework |
+| Duplicate management | Within-batch and cross-batch detection |
+| Data handling | Separate valid and rejected outputs |
+| Auditing | File-level and transaction-level audit tracking |
+| Automation | Local file-watching and event-driven orchestration |
+| Monitoring | Local reports, metrics, events and alert records |
+| Cloud architecture | Proposed AWS serverless design |
+| Testing | 162 automated tests passed |
 
-### 05 · Beyond Basic Data Validation
+## Business Problem
 
-The project combines multiple stages of a practical data engineering lifecycle:
+Financial transaction datasets can contain missing values, inconsistent formats, invalid business values, unexpected schemas and duplicate records.
 
-\<p align="center">
-&#x20; \<strong>INGEST → NORMALISE → VALIDATE → QUARANTINE → AUDIT → MONITOR\</strong>
-\</p>
+Without automated validation and controlled rejection handling, these issues can affect downstream reporting, analytics and business decisions.
 
-Rather than simply identifying data errors, the platform manages the processing lifecycle, isolates invalid records and produces traceable quality results.
+Common challenges include:
 
-**Cloud Deployment Direction:** The proposed AWS architecture maps the pipeline capabilities to Amazon S3, AWS Lambda, AWS Glue Data Catalog, Amazon Athena, Amazon CloudWatch and AWS IAM. Live AWS infrastructure has not yet been deployed or verified.
+- Missing or incomplete transaction information.
+- Invalid customer identifiers and transaction amounts.
+- Inconsistent data formats and categorical values.
+- Duplicate transactions within the same batch.
+- Previously processed transactions appearing in later batches.
+- Limited visibility into rejected records and processing outcomes.
+- Difficulty tracing processing activity across multiple batches.
+
+### Proposed Solution
+
+This project implements a data quality framework that:
+
+1. Ingests initial and incremental transaction files.
+2. Normalises and standardises incoming data.
+3. Applies configurable validation rules.
+4. Separates accepted and rejected records.
+5. Tracks processed files using SHA-256 hashes.
+6. Audits transaction IDs across processing batches.
+7. Generates quality reports, metrics and alert records.
+
+The design follows a practical data engineering lifecycle:
+
+**INGEST → NORMALISE → VALIDATE → QUARANTINE → AUDIT → MONITOR**
+
+## Project at a Glance
+
+| Capability | Description |
+|---|---|
+| Automated ingestion | Local file watcher detects incoming incremental files |
+| Data quality framework | Configurable validation rules for financial transaction records |
+| Incremental processing | Processes an initial dataset followed by six additional batches |
+| Idempotency | SHA-256 file hash tracking prevents repeat file processing |
+| Duplicate detection | Identifies duplicate transaction IDs within and across batches |
+| Rejection management | Separates invalid records for investigation |
+| Auditability | Maintains processing and transaction-level audit information |
+| Observability | Generates local execution metrics, events and quality reports |
+| Cloud direction | Proposed AWS serverless architecture |
 
 ---
 
-## 🏗️ 1. Implemented Pipeline Architecture
+## 1. System Architecture
 
-The current implementation follows a modular, event-driven data processing design. It supports initial ingestion, incremental batch processing, configurable data quality validation, record separation, transaction auditing and monitoring.
+The project separates the implemented local processing pipeline from the proposed AWS deployment architecture.
+
+### 1.1 Implemented Local Data Quality Pipeline
+
+The local implementation uses modular Python components to coordinate ingestion, validation, incremental processing, record separation, auditing and monitoring.
 
 ```mermaid
 flowchart TD
@@ -89,59 +102,64 @@ flowchart TD
     B --> C["Batch Manager"]
     C --> D["Pipeline Orchestrator"]
 
-    D --> E["Data Quality Validation"]
+    D --> E["Data Normalisation"]
+    E --> F["Data Quality Validation"]
 
-    E --> F["Null Checks"]
-    E --> G["Duplicate Checks"]
-    E --> H["Invalid Value Checks"]
-    E --> I["Schema and Freshness Checks"]
+    F --> G["Missing Value Checks"]
+    F --> H["Duplicate Detection"]
+    F --> I["Invalid Value Checks"]
+    F --> J["Schema Validation"]
 
-    F --> J["Validation Results"]
-    G --> J
-    H --> J
-    I --> J
+    G --> K["Validation Results"]
+    H --> K
+    I --> K
+    J --> K
 
-    J --> K{"Record Quality Decision"}
+    K --> L{"Record Quality Decision"}
 
-    K -->|Valid| L["Clean Records"]
-    K -->|Rejected| M["Rejected Records"]
+    L -->|Valid| M["Clean Records"]
+    L -->|Rejected| N["Rejected Records"]
 
-    L --> N["Processed CSV Outputs"]
-    M --> O["Rejected CSV Outputs"]
+    M --> O["Processed Data Outputs"]
+    N --> P["Quarantine Outputs"]
 
-    D --> P["Incremental Processing"]
-    P --> Q["Idempotency and File Hash Tracking"]
-    P --> R["Cross-Batch Transaction Audit"]
+    D --> Q["Incremental Processing"]
+    Q --> R["SHA-256 File Hash Tracking"]
+    Q --> S["Cross-Batch Transaction Audit"]
 
-    D --> S["Monitoring and Metrics"]
-    S --> T["Quality Reports and Alerts"]
+    D --> T["Monitoring and Reporting"]
+    T --> U["Quality Reports"]
+    T --> V["Execution Metrics and Events"]
+    T --> W["Alert Records"]
 ```
 
-### Architecture Notes
+### Architecture Components
 
-- **Ingestion:** Reads initial transaction files and incoming incremental batches.
-- **Orchestration:** Coordinates processing and validation.
-- **Validation:** Applies configurable data quality rules.
-- **Record handling:** Separates valid and rejected records.
-- **Incremental processing:** Tracks processed batches and previously accepted transaction IDs.
-- **Monitoring:** Produces pipeline metrics, quality reports and alert records.
+| Component | Responsibility |
+|---|---|
+| File ingestion | Reads initial and incremental transaction files |
+| Batch manager | Organises incoming files into processing batches |
+| Pipeline orchestrator | Coordinates pipeline execution |
+| Normalisation | Standardises incoming data |
+| Validation framework | Applies configurable data quality rules |
+| Rejection handling | Separates valid and rejected records |
+| Incremental processing | Tracks previously processed files and transactions |
+| Audit layer | Records processing and transaction-level information |
+| Monitoring | Produces quality reports, metrics and alert records |
 
-This diagram describes the locally implemented pipeline. AWS service integration is documented separately as the target architecture.
+### 1.2 Proposed AWS Serverless Architecture
 
----
-
-## ☁️ 2. Proposed AWS Serverless Architecture
-
-The target AWS design uses managed and serverless services to support scalable transaction ingestion, automated validation, data discovery, querying and monitoring.
+The target architecture maps the local pipeline capabilities to managed AWS services.
 
 ```mermaid
 flowchart TD
-    A["Financial Transaction Files"] --> B["Amazon S3 - Raw Data"]
+    A["Incoming Transaction Files"] --> B["Amazon S3 - Raw Data"]
+
     B --> C["S3 Object Created Event"]
     C --> D["AWS Lambda - Ingestion Handler"]
     D --> E["AWS Lambda - Validation Handler"]
 
-    E --> F["Data Quality Rules"]
+    E --> F["Configurable Data Quality Rules"]
     F --> G{"Validation Outcome"}
 
     G -->|Valid| H["Amazon S3 - Valid Data"]
@@ -167,141 +185,137 @@ flowchart TD
 
 ### AWS Service Responsibilities
 
-| AWS Service           | Intended Responsibility                            |
-| --------------------- | -------------------------------------------------- |
-| Amazon S3             | Store raw, valid and rejected transaction files    |
-| AWS Lambda            | Execute ingestion, validation and alert handling   |
-| AWS Glue Data Catalog | Maintain metadata and table definitions            |
-| Amazon Athena         | Query transaction data and analyse quality results |
-| Amazon CloudWatch     | Collect logs, metrics and monitoring alerts        |
-| AWS IAM               | Control service permissions and access             |
+| AWS Service | Intended Responsibility |
+|---|---|
+| Amazon S3 | Store raw, valid and rejected transaction files |
+| AWS Lambda | Execute event-driven ingestion and validation |
+| AWS Glue Data Catalog | Maintain metadata and table definitions |
+| Amazon Athena | Query transaction data and analyse quality results |
+| Amazon CloudWatch | Collect logs, metrics and monitoring alerts |
+| AWS IAM | Manage service permissions and access control |
 
-\<blockquote>
-&#x20; \<strong>Deployment status:\</strong> This is the proposed AWS architecture. The corresponding service designs and Lambda handler code are maintained in the repository, but live AWS infrastructure has not been deployed or verified.
-\</blockquote>
+**Deployment status:** This architecture is a proposed target design. AWS service designs and Lambda-related code are maintained in the repository, but live AWS infrastructure has not been deployed or verified.
 
 ---
 
-## 📊 3. Project Results
+## 2. Data Processing Results
 
-The local pipeline was tested using one initial financial transaction dataset and six incremental batches.
+The local pipeline was tested using an initial financial transaction dataset and six incremental batches.
 
-### Overall Processing Results
+### 2.1 Overall Execution Results
 
-\<p align="center">   \<strong>Verified Local Execution Results\</strong> \</p>
+| Metric | Verified Result |
+|---|---:|
+| Total records received | **1,000,000** |
+| Valid records | **880,474** |
+| Rejected records | **119,526** |
+| Acceptance rate | **88.05%** |
+| Rejection rate | **11.95%** |
+| Automated tests passed | **162** |
+| Ruff code quality checks | **Passed** |
 
-\<table>   \<tr>     \<td align="center" width="50%" bgcolor="#163B65">       \<h1>\<font color="#FFFFFF">1,000,000\</font>\</h1>       \<strong>\<font color="#FFFFFF">RECORDS PROCESSED\</font>\</strong>       \<br/>       \<font color="#D6E8FF">Initial dataset + 6 incremental batches\</font>     \</td>     \<td align="center" width="50%" bgcolor="#176B45">       \<h1>\<font color="#FFFFFF">880,474\</font>\</h1>       \<strong>\<font color="#FFFFFF">VALID RECORDS\</font>\</strong>       \<br/>       \<font color="#D7F5E5">88.05% accepted\</font>     \</td>   \</tr>   \<tr>     \<td align="center" width="50%" bgcolor="#A64B16">       \<h1>\<font color="#FFFFFF">119,526\</font>\</h1>       \<strong>\<font color="#FFFFFF">REJECTED RECORDS\</font>\</strong>       \<br/>       \<font color="#FFE5D2">11.95% quarantined\</font>     \</td>     \<td align="center" width="50%" bgcolor="#573B83">       \<h1>\<font color="#FFFFFF">162\</font>\</h1>       \<strong>\<font color="#FFFFFF">TESTS PASSED\</font>\</strong>       \<br/>       \<font color="#E9DFFF">Latest verified test run\</font>     \</td>   \</tr> \</table>
+### 2.2 Data Quality Distribution
 
-### Data Processing Outcome
-
-\<table>
-&#x20; \<tr>
-&#x20;   \<td align="center" width="50%" bgcolor="#176B45">
-&#x20;     \<strong>\<font color="#FFFFFF">ACCEPTED\</font>\</strong>
-&#x20;     \<h2>\<font color="#FFFFFF">88.05%\</font>\</h2>
-&#x20;     \<font color="#D7F5E5">880,474 records\</font>
-&#x20;   \</td>
-&#x20;   \<td align="center" width="50%" bgcolor="#A64B16">
-&#x20;     \<strong>\<font color="#FFFFFF">QUARANTINED\</font>\</strong>
-&#x20;     \<h2>\<font color="#FFFFFF">11.95%\</font>\</h2>
-&#x20;     \<font color="#FFE5D2">119,526 records\</font>
-&#x20;   \</td>
-&#x20; \</tr>
-\</table>
-
-Rejected records are deliberately retained in quarantine and reported as part of the data quality workflow. They represent detected data quality issues, not pipeline execution failures.
-
-### Data Quality Distribution
-
-The chart shows the proportion of records accepted and rejected by the local validation pipeline.
+The following chart represents the verified local processing results.
 
 ```mermaid
 pie showData
     title Financial Transaction Processing Results
-    "Valid Records (88.05%)" : 880474
-    "Rejected Records (11.95%)" : 119526
+    "Valid Records - 88.05%" : 880474
+    "Rejected Records - 11.95%" : 119526
 ```
 
-### Batch Processing Results
+Rejected records are intentionally retained in quarantine and included in the quality reporting process. They represent detected data quality issues rather than pipeline execution failures.
 
-| Batch     |      Received |       Valid |    Rejected |
-| --------- | ------------: | ----------: | ----------: |
-| Initial   |        48,000 |         629 |      47,371 |
-| Batch 001 |       100,000 |      91,657 |       8,343 |
-| Batch 002 |       100,000 |      92,363 |       7,637 |
-| Batch 003 |       150,000 |     138,900 |      11,100 |
-| Batch 004 |       200,000 |     185,004 |      14,996 |
-| Batch 005 |       200,000 |     184,903 |      15,097 |
-| Batch 006 |       202,000 |     187,018 |      14,982 |
+### 2.3 Incremental Batch Processing Results
+
+| Batch | Received | Valid | Rejected |
+|---|---:|---:|---:|
+| Initial | 48,000 | 629 | 47,371 |
+| Batch 001 | 100,000 | 91,657 | 8,343 |
+| Batch 002 | 100,000 | 92,363 | 7,637 |
+| Batch 003 | 150,000 | 138,900 | 11,100 |
+| Batch 004 | 200,000 | 185,004 | 14,996 |
+| Batch 005 | 200,000 | 184,903 | 15,097 |
+| Batch 006 | 202,000 | 187,018 | 14,982 |
 | **Total** | **1,000,000** | **880,474** | **119,526** |
 
-### Engineering Validation
+### 2.4 Engineering Validation
 
-- **162 automated tests passed** across the project test suite.
+- 162 automated tests passed across the project test suite.
 - Ruff code quality checks completed successfully.
 - Incremental file tracking and idempotency implemented.
 - Transaction-level auditing and cross-batch duplicate detection implemented.
 - Valid and rejected records stored separately.
 - Batch-level data quality reports generated.
-- Pipeline execution metrics, events and alerts recorded locally.
+- Pipeline execution metrics, events and alert records generated locally.
 
-\<sub>Results are from the recorded local development execution. They do not represent live AWS processing results.\</sub>
+> Results are from the recorded local development execution. They do not represent live AWS processing results.
 
 ---
 
-## ⚙️ 4. Key Engineering Capabilities
+## 3. Key Engineering Capabilities
 
-The project demonstrates six important data engineering capabilities, combining automated local processing with a proposed AWS serverless deployment architecture.
+### 3.1 Event-Driven Incremental Processing
 
-### 4.1 Event-Driven Incremental Processing
+A local file-watching workflow monitors the incremental data directory and triggers processing when new files arrive.
 
-A local file-watching workflow monitors the incremental data directory and automatically triggers processing when new files arrive, rather than requiring manual execution for every batch.
+This reduces the need to manually execute the pipeline for every incoming batch.
 
-- Automated file detection.
-- Initial and subsequent batch ingestion.
-- Modular processing orchestration.
-- Batch-level execution tracking.
-- Configurable pipeline behaviour.
+**Implemented locally:**
+- File monitoring.
+- Detection of new incoming files.
+- Automatic processing trigger.
+- Batch-aware execution.
+
+### 3.2 Multi-Layer Data Quality Framework
+
+A configurable validation framework checks multiple dimensions of financial transaction data.
+
+| Validation Area | Purpose |
+|---|---|
+| Schema validation | Check expected columns and data structure |
+| Missing-value validation | Identify required fields with missing values |
+| Customer ID validation | Check customer identifier validity |
+| Transaction amount validation | Identify invalid transaction amounts |
+| Categorical validation | Check permitted categorical values |
+| Data normalisation | Standardise incoming data formats |
+| Transaction date validation | Validate transaction date information |
+| Duplicate validation | Detect duplicate transaction IDs and exact duplicate rows |
 
 **Implementation status:** Implemented locally.
 
-### 4.2 Multi-Layer Data Quality Framework
+### 3.3 Intelligent Rejection and Quarantine
 
-A configurable validation framework checks multiple dimensions of financial transaction data:
+The pipeline separates valid and rejected records while retaining rejection information for auditing and investigation.
 
-- Schema enforcement and expected column validation.
-- Required fields and missing values.
-- Customer ID and transaction amount validation.
-- Allowed categorical values and data normalisation.
-- Transaction date validation and freshness monitoring.
-- Duplicate transaction IDs and exact duplicate rows.
-
-**Implementation status:** Implemented locally.
-
-### 4.3 Intelligent Rejection and Quarantine
-
-The pipeline separates valid and rejected records, preserves rejection reports and applies different handling policies to different types of duplicates.
+Duplicate handling includes:
 
 - Duplicate transaction IDs within a batch are quarantined.
 - Previously accepted transaction IDs are checked during incremental processing.
-- Exact duplicate rows use a keep-first policy, quarantining subsequent identical rows.
-- Rejected records remain available for audit and investigation.
+- Exact duplicate rows follow a keep-first policy.
+- Subsequent identical rows are rejected.
+- Rejected records remain available for investigation.
 
 **Implementation status:** Implemented locally.
 
-### 4.4 Incremental Processing and Idempotency
+### 3.4 Incremental Processing and Idempotency
 
-The pipeline processes an initial dataset followed by six incremental batches, using file tracking and transaction-level auditing to manage repeat processing.
+The pipeline processes an initial dataset followed by six incremental batches.
+
+It uses file tracking and transaction-level auditing to manage repeat processing.
+
+Key capabilities:
 
 - Tracks previously processed files.
-- Uses file hashes for idempotency.
-- Maintains an audit of accepted transaction IDs.
+- Uses SHA-256 hashes for file-level idempotency.
+- Maintains transaction-level audit information.
 - Detects cross-batch duplicate transactions.
-- Avoids counting previously processed transaction IDs as new records.
+- Prevents previously processed files from being treated as new inputs.
 
 **Implementation status:** Implemented locally.
 
-### 4.5 Monitoring, Audit and Observability
+### 3.5 Monitoring, Audit and Observability
 
 The pipeline generates operational information to make processing behaviour and data quality results traceable.
 
@@ -313,51 +327,87 @@ The pipeline generates operational information to make processing behaviour and 
 
 **Implementation status:** Implemented locally.
 
-### 4.6 AWS Serverless Architecture
+### 3.6 AWS Serverless Architecture Design
 
-The project includes a proposed AWS architecture designed to map the local pipeline capabilities to managed AWS services.
+The repository documents how the local processing capabilities could be deployed using AWS managed services.
 
-| AWS Service           | Intended Responsibility                 |
-| --------------------- | --------------------------------------- |
-| Amazon S3             | Store incoming, valid and rejected data |
-| AWS Lambda            | Event-driven ingestion and validation   |
-| AWS Glue Data Catalog | Maintain dataset metadata               |
-| Amazon Athena         | Run SQL-based quality analysis          |
-| Amazon CloudWatch     | Monitor execution, metrics and alarms   |
-| AWS IAM               | Manage permissions and access control   |
+| Service | Target Capability |
+|---|---|
+| Amazon S3 | Raw, valid and rejected data storage |
+| AWS Lambda | Event-driven ingestion and validation |
+| AWS Glue Data Catalog | Metadata management |
+| Amazon Athena | SQL-based quality analysis |
+| Amazon CloudWatch | Logs, metrics and alarms |
+| AWS IAM | Permissions and security |
 
-**Implementation status:** Architecture and service designs documented; live AWS deployment not performed.
-
----
-
-## 🛠️ 5. Technology Stack
-
-| Category                   | Technologies              |
-| -------------------------- | ------------------------- |
-| Programming Language       | Python 3.13               |
-| Data Processing            | Pandas, PyArrow           |
-| Local Data Warehouse       | DuckDB                    |
-| Data Storage Design        | Amazon S3                 |
-| Serverless Compute Design  | AWS Lambda                |
-| Metadata Management Design | AWS Glue Data Catalog     |
-| SQL Analytics Design       | Amazon Athena             |
-| Monitoring Design          | Amazon CloudWatch         |
-| Security Design            | AWS IAM                   |
-| Configuration              | YAML, JSON, Python dotenv |
-| Testing                    | Pytest                    |
-| Code Quality               | Ruff                      |
-| CI/CD                      | GitHub Actions            |
-| Version Control            | Git, GitHub               |
-
-### Development Approach
-
-The project uses a local-first implementation to develop and test the data quality pipeline without requiring paid AWS infrastructure.
-
-AWS services are documented as the intended deployment architecture. They have not been presented as live integrations or deployed resources.
+**Implementation status:** Architecture and service designs documented; live AWS deployment not completed.
 
 ---
 
-## 📂 6. Repository Structure
+## 4. Technology Stack
+
+The project uses a local-first technology stack for implementation and testing, with AWS services documented as the intended cloud architecture.
+
+### 4.1 Implemented Technologies
+
+| Category | Technology | Purpose |
+|---|---|---|
+| Programming Language | Python 3.13 | Pipeline implementation |
+| Data Processing | Pandas | Data transformation and validation |
+| Columnar Data Handling | PyArrow | Structured data processing |
+| Local Analytics | DuckDB | Local analytical processing |
+| Configuration | YAML | Configurable validation rules |
+| Configuration | JSON | Structured configuration and reporting |
+| Environment Management | Python dotenv | Local environment variables |
+| Automated Testing | Pytest | Unit and integration testing |
+| Code Quality | Ruff | Python linting |
+| CI/CD | GitHub Actions | Automated repository workflows |
+| Version Control | Git and GitHub | Source control |
+
+### 4.2 Proposed AWS Technologies
+
+| AWS Technology | Intended Purpose |
+|---|---|
+| Amazon S3 | Cloud data storage |
+| AWS Lambda | Serverless processing |
+| AWS Glue Data Catalog | Data cataloguing |
+| Amazon Athena | SQL analytics |
+| Amazon CloudWatch | Monitoring and alerting |
+| AWS IAM | Access management |
+
+> AWS services in this section describe the target architecture, not verified live integrations.
+
+---
+
+## 5. Development and Implementation Approach
+
+The project follows a local-first development approach to build and test the core data quality pipeline without requiring deployed AWS infrastructure.
+
+### Processing Lifecycle
+
+```mermaid
+flowchart LR
+    A["Ingest"] --> B["Normalise"]
+    B --> C["Validate"]
+    C --> D["Quarantine"]
+    D --> E["Audit"]
+    E --> F["Monitor"]
+```
+
+### Development Principles
+
+- Modular Python components.
+- Configurable validation rules.
+- Separation of processing and monitoring responsibilities.
+- Incremental and repeatable batch execution.
+- File-level and transaction-level auditing.
+- Automated test coverage.
+- Documented cloud architecture.
+- Clear separation between implemented features and proposed AWS deployment.
+
+---
+
+## 6. Repository Structure
 
 ```text
 Serverless-Data-Quality-Monitoring-AWS/
@@ -370,14 +420,25 @@ Serverless-Data-Quality-Monitoring-AWS/
 │   ├── cloudwatch/                # Monitoring and alarm designs
 │   ├── glue/                      # Glue Catalog schema designs
 │   ├── iam/                       # IAM policies and security designs
-│   ├── lambda/                    # AWS Lambda handler code
+│   ├── lambda/                    # Lambda handler code and designs
 │   └── s3/                        # S3 bucket and lifecycle designs
 │
 ├── config/                        # Pipeline and quality configurations
 │
+├── data/
+│   ├── raw/                       # Initial and incremental input data
+│   ├── processed/                 # Validated transaction records
+│   └── rejected/                  # Rejected transaction records
+│
+├── diagrams/                      # Architecture and workflow diagrams
+│
 ├── docs/                          # Project and technical documentation
 │
 ├── monitoring/                    # Local monitoring implementation
+│
+├── reports/
+│   ├── data_quality/              # Batch quality reports
+│   └── execution_logs/            # Pipeline events, metrics and audit logs
 │
 ├── sql/
 │   ├── athena/                    # AWS Athena analytical queries
@@ -404,15 +465,17 @@ Serverless-Data-Quality-Monitoring-AWS/
 └── requirements-dev.txt
 ```
 
-Generated datasets, local databases and execution reports are excluded from version control where configured in `.gitignore`. They are not included in the published repository.
+The repository separates application code, configuration, test suites, documentation, SQL scripts, AWS service designs and generated pipeline outputs.
+
+**Note:** Generated datasets and execution outputs are excluded from version control where configured in `.gitignore`. Some local output directories may therefore not appear in the GitHub repository.
 
 ---
 
-## 🚀 7. Running the Project Locally
+## 7. Running the Project Locally
 
 ### Prerequisites
 
-- Python 3.13 or compatible version.
+- Python 3.13 or a compatible version.
 - Git.
 - Windows PowerShell, Command Prompt or another terminal.
 - The project repository cloned or downloaded locally.
@@ -426,7 +489,7 @@ cd Serverless-Data-Quality-Monitoring-AWS
 
 ### Step 2: Create a Virtual Environment
 
-```powershell
+```bash
 python -m venv .venv
 ```
 
@@ -438,7 +501,7 @@ Activate it on Windows PowerShell:
 
 ### Step 3: Install Dependencies
 
-```powershell
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
@@ -448,54 +511,51 @@ pip install -r requirements-dev.txt
 
 Copy `.env.example` to `.env` if the local configuration requires it.
 
-Do not commit `.env` or credentials to GitHub.
+Do not commit `.env` files, credentials or secrets to GitHub.
 
-### Step 5: Prepare Input Data
+### Step 5: Run the Pipeline
 
-The generated transaction datasets are excluded from GitHub. Prepare or generate the required initial and incremental CSV files locally, following the project configuration and data generation scripts.
-
-### Step 6: Run the Pipeline
-
-```powershell
+```bash
 python -m src.orchestration.local_runner
 ```
 
-The local runner watches the configured incremental input directory and processes incoming files. It is a continuous process; use `Ctrl + C` to stop it.
+### Step 6: Run Automated Tests
 
-### Step 7: Run Automated Tests
-
-```powershell
+```bash
 python -m pytest -v
 ```
 
-### Step 8: Run Code Quality Checks
+### Step 7: Run Code Quality Checks
 
-```powershell
+```bash
 ruff check .
 ```
 
-### Expected Local Outputs
+### Expected Outputs
 
-When the pipeline is executed with the required input data, it generates:
+The local pipeline generates:
 
-- Validated transaction files under `data/processed/`.
-- Rejected transaction files under `data/rejected/`.
-- Data quality reports under `reports/data_quality/`.
-- Pipeline events, metrics and audit records under `reports/execution_logs/`.
+| Output | Location |
+|---|---|
+| Validated transaction files | `data/processed/` |
+| Rejected transaction files | `data/rejected/` |
+| Data quality reports | `reports/data_quality/` |
+| Pipeline events and metrics | `reports/execution_logs/` |
+| Audit records | `reports/execution_logs/` |
 
-**Execution note:** This guide describes local execution. It does not deploy AWS infrastructure or create AWS resources.
+> This guide describes local execution. It does not deploy AWS infrastructure or create AWS resources.
 
 ---
 
-## 🧪 8. Testing and Code Quality
+## 8. Testing and Code Quality
 
-The project includes automated tests covering the main data processing and monitoring components.
+The project includes automated tests covering the main data processing, validation, incremental processing and monitoring components.
 
 ### Test Coverage Areas
 
 - Data ingestion and file handling.
 - Data quality validation.
-- Null and duplicate detection.
+- Missing-value and duplicate detection.
 - Data normalisation.
 - Incremental processing and transaction auditing.
 - Pipeline orchestration.
@@ -504,12 +564,12 @@ The project includes automated tests covering the main data processing and monit
 
 ### Verified Test Results
 
-| Check                        | Result     |
-| ---------------------------- | ---------- |
-| Automated tests              | 162 passed |
-| Ruff code quality            | Passed     |
-| Incremental audit tests      | Passed     |
-| Pipeline orchestration tests | Passed     |
+| Check | Result |
+|---|---|
+| Automated tests | **162 passed** |
+| Ruff code quality | **Passed** |
+| Incremental audit tests | **Passed** |
+| Pipeline orchestration tests | **Passed** |
 
 ### Run Tests
 
@@ -523,15 +583,15 @@ python -m pytest -v
 ruff check .
 ```
 
-These results reflect the local development test execution, not validation of a live AWS deployment.
+These results reflect local development test execution, not validation of a live AWS deployment.
 
 ---
 
-## 🔮 9. Future Enhancements
+## 9. Future Enhancements
 
 The following improvements could extend the project towards a production-ready AWS implementation:
 
-- Deploy the ingestion and validation workflows using AWS Lambda.
+- Deploy ingestion and validation workflows using AWS Lambda.
 - Configure Amazon S3 event notifications for automated file ingestion.
 - Integrate AWS Glue Data Catalog for metadata discovery.
 - Run analytical quality checks using Amazon Athena.
@@ -553,63 +613,59 @@ These enhancements represent potential future work, not completed project functi
 
 ---
 
-## 📚 10. Project Documentation
+## 10. Project Documentation
 
 Detailed technical documentation is available in the `docs/` directory.
 
-| Document                                                   | Description                                        |
-| ---------------------------------------------------------- | -------------------------------------------------- |
-| [Project Overview](docs/project_overview.md)               | Project objectives, scope and business value       |
-| [Architecture](docs/architecture.md)                       | Local implementation and proposed AWS architecture |
-| [AWS Service Mapping](docs/aws_service_mapping.md)         | Mapping between local components and AWS services  |
-| [Business Requirements](docs/business_requirements.md)     | Business objectives and functional requirements    |
-| [Data Dictionary](docs/data_dictionary.md)                 | Transaction fields and data definitions            |
-| [Data Quality Framework](docs/data_quality_framework.md)   | Validation rules and quality dimensions            |
-| [Pipeline Documentation](docs/pipeline_documentation.md)   | End-to-end pipeline workflow                       |
-| [Incremental Loading](docs/incremental_loading.md)         | Batch processing and transaction auditing          |
-| [Event-Driven Processing](docs/event_driven_processing.md) | Event-driven processing design                     |
-| [Security and IAM](docs/security_and_iam.md)               | Security principles and access control             |
-| [Cost Analysis](docs/cost_analysis.md)                     | Local and potential AWS cost considerations        |
-| [Deployment Guide](docs/deployment_guide.md)               | Local setup and proposed AWS deployment            |
-| [Troubleshooting](docs/troubleshooting.md)                 | Common issues and troubleshooting guidance         |
+| Document | Description |
+|---|---|
+| [Project Overview](docs/project_overview.md) | Project objectives, scope and business value |
+| [Architecture](docs/architecture.md) | Local implementation and proposed AWS architecture |
+| [AWS Service Mapping](docs/aws_service_mapping.md) | Mapping between local components and AWS services |
+| [Business Requirements](docs/business_requirements.md) | Business objectives and functional requirements |
+| [Data Dictionary](docs/data_dictionary.md) | Transaction fields and data definitions |
+| [Data Quality Framework](docs/data_quality_framework.md) | Validation rules and quality dimensions |
+| [Pipeline Documentation](docs/pipeline_documentation.md) | End-to-end pipeline workflow |
+| [Incremental Loading](docs/incremental_loading.md) | Batch processing and transaction auditing |
+| [Event-Driven Processing](docs/event_driven_processing.md) | Proposed event-driven AWS workflow |
+| [Security and IAM](docs/security_and_iam.md) | Security principles and access control |
+| [Cost Analysis](docs/cost_analysis.md) | Local and potential AWS cost considerations |
+| [Deployment Guide](docs/deployment_guide.md) | Local setup and proposed AWS deployment |
+| [Troubleshooting](docs/troubleshooting.md) | Common issues and troubleshooting guidance |
 
 ---
 
-## 📌 11. Project Status
+## 11. License
 
-| Component                            | Status              |
-| ------------------------------------ | ------------------- |
-| Python data quality pipeline         | Implemented locally |
-| Incremental batch processing         | Implemented locally |
-| Transaction-level audit              | Implemented locally |
-| Monitoring and reporting             | Implemented locally |
-| Automated testing                    | 162 tests passed    |
-| Code quality checks                  | Passed              |
-| AWS architecture and service designs | Documented          |
-| Live AWS deployment                  | Not deployed        |
-
-**Local implementation:** Completed.
-
-**AWS deployment:** Not deployed. The AWS architecture and service designs are documented as a future deployment direction.
-
-This project demonstrates practical data engineering skills in Python, data quality automation, incremental processing, SQL analytics, testing, monitoring and AWS serverless architecture design.
-
-**Cost consideration:** AWS deployment may incur charges. Review the cost analysis and AWS pricing before provisioning resources. AWS Free Tier eligibility does not guarantee zero cost.
+This project is available under the license specified in the [`LICENSE`](LICENSE) file.
 
 ---
 
-## 📄 12. License
+## 12. Project Status
 
-This project is available under the license specified in the [LICENSE](LICENSE) file.
+| Component | Status |
+|---|---|
+| Python data quality pipeline | Implemented |
+| Incremental batch processing | Implemented |
+| Transaction-level audit | Implemented |
+| Monitoring and reporting | Implemented locally |
+| Automated testing | 162 tests passed |
+| Code quality checks | Passed |
+| AWS architecture and service designs | Documented |
+| Live AWS deployment | **Not deployed** |
 
----
+### Project Summary
 
-\<p align="center">
-&#x20; \<strong>Built with Python, SQL and AWS serverless architecture design.\</strong>
-\</p>
+This project demonstrates practical data engineering capabilities in:
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/sejal-gohil09](https://github.com/sejal-gohil09)">GitHub Profile\</a>
-&#x20; \&nbsp; | \&nbsp;
-&#x20; \<a href="[https://github.com/sejal-gohil09/Serverless-Data-Quality-Monitoring-AWS](https://github.com/sejal-gohil09/Serverless-Data-Quality-Monitoring-AWS)">Project Repository\</a>
-\</p>
+- Python-based ETL and data processing.
+- Automated data quality validation.
+- Incremental batch processing and idempotency.
+- Duplicate detection and transaction auditing.
+- Data rejection and quarantine management.
+- SQL analytics and local data processing.
+- Automated testing and code quality.
+- Monitoring and observability.
+- AWS serverless architecture design.
+
+**The local pipeline is implemented and tested. The AWS deployment remains a documented target architecture.**
