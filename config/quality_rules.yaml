@@ -1,0 +1,146 @@
+
+quality_framework:
+  name: financial_transaction_data_quality
+  version: "1.1"
+
+  execution:
+    fail_on_critical_error: false
+    quarantine_invalid_records: true
+    generate_quality_report: true
+
+  normalization:
+    enabled: true
+
+    account_type:
+      case_normalization: true
+      aliases:
+        checking: Checking
+        chk: Checking
+
+    transaction_status:
+      aliases:
+        Complete: Completed
+
+  rules:
+
+    required_fields:
+      enabled: true
+      severity: critical
+      columns:
+        - transaction_id
+        - transaction_date
+        - customer_id
+        - account_type
+        - transaction_type
+        - amount
+        - currency
+        - merchant
+        - transaction_status
+
+    duplicate_transactions:
+      enabled: true
+      severity: critical
+      unique_key:
+        - transaction_id
+      check_within_batch: true
+      check_across_batches: true
+      duplicate_policy: quarantine_all_occurrences
+
+    exact_duplicates:
+      enabled: true
+      severity: high
+      comparison_columns: all
+      duplicate_policy: keep_first_quarantine_rest
+
+    transaction_date:
+      enabled: true
+      severity: high
+      column: transaction_date
+      allow_null: false
+      reject_future_dates: true
+      reject_stale_dates: false
+      accepted_formats:
+        - "%m/%d/%Y"
+
+    freshness_monitoring:
+      enabled: true
+      severity: medium
+      column: transaction_date
+      max_age_days: 365
+      reject_stale_records: false
+
+    customer_id:
+      enabled: true
+      severity: high
+      column: customer_id
+      allow_null: false
+      data_type: numeric
+
+    transaction_amount:
+      enabled: true
+      severity: high
+      column: amount
+      allow_null: false
+      minimum_value: 0
+      reject_negative_values: true
+
+    account_type:
+      enabled: true
+      severity: medium
+      column: account_type
+      allowed_values:
+        - Savings
+        - Checking
+        - Current
+
+    transaction_type:
+      enabled: true
+      severity: medium
+      column: transaction_type
+      allowed_values:
+        - Credit
+        - Debit
+
+    transaction_status:
+      enabled: true
+      severity: medium
+      column: transaction_status
+      allowed_values:
+        - Completed
+        - Pending
+        - Failed
+
+    currency:
+      enabled: true
+      severity: medium
+      column: currency
+      allowed_values:
+        - USD
+
+    merchant:
+      enabled: true
+      severity: medium
+      column: merchant
+      allow_null: false
+
+    schema_validation:
+      enabled: true
+      severity: critical
+      enforce_expected_columns: true
+      allow_additional_columns: false
+      expected_columns:
+        - transaction_id
+        - transaction_date
+        - customer_id
+        - account_type
+        - transaction_type
+        - amount
+        - currency
+        - merchant
+        - transaction_status
+
+  reporting:
+    include_rule_results: true
+    include_failed_records: true
+    include_passed_records: true
+    output_format: json

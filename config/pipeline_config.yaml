@@ -1,0 +1,64 @@
+
+project:
+  name: serverless_data_quality_monitoring
+  version: "1.0.0"
+  environment: local
+
+execution:
+  mode: local
+  aws_deployment_enabled: false
+  log_level: INFO
+
+data:
+  format: csv
+  encoding: utf-8
+  delimiter: ","
+
+  initial:
+    directory: data/raw/initial
+    filename: Financial_Transactions_Dirty.csv
+
+  incremental:
+    directory: data/raw/incremental
+    batch_prefix: batch_
+    filename_pattern: transactions_{batch_name}.csv
+
+  processed:
+    directory: data/processed
+
+  rejected:
+    directory: data/rejected
+
+  samples:
+    directory: data/samples
+
+batch_processing:
+  enabled: true
+  expected_batch_count: 6
+  expected_total_records: 952000
+
+  batches:
+    batch_001: 100000
+    batch_002: 100000
+    batch_003: 150000
+    batch_004: 200000
+    batch_005: 200000
+    batch_006: 202000
+
+  duplicate_detection: true
+  idempotency_enabled: true
+  incremental_processing: true
+
+database:
+  engine: duckdb
+  database_path: data/processed/quality_monitoring.duckdb
+
+monitoring:
+  enabled: true
+  log_directory: reports/execution_logs
+  metrics_enabled: true
+
+reporting:
+  enabled: true
+  output_directory: reports/data_quality
+  format: json

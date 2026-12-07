@@ -1,0 +1,43 @@
+
+
+logging:
+  version: 1
+  project_name: serverless_data_quality_monitoring
+
+  level: INFO
+
+  format:
+    standard: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+    date_format: "%Y-%m-%d %H:%M:%S"
+
+  handlers:
+    console:
+      enabled: true
+      level: INFO
+
+    file:
+      enabled: true
+      level: INFO
+      directory: reports/execution_logs
+      filename: pipeline.log
+      encoding: utf-8
+
+  loggers:
+    ingestion:
+      level: INFO
+
+    validation:
+      level: INFO
+
+    processing:
+      level: INFO
+
+    orchestration:
+      level: INFO
+
+    monitoring:
+      level: INFO
+
+  error_handling:
+    capture_exceptions: true
+    include_traceback: true
